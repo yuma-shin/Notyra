@@ -112,10 +112,13 @@ describe('Preservation Property: FontOptionItem click triggers onSelect with exa
       // Find the option item for this font by checking inline style
       const allOptions = screen.getAllByRole('option')
       const targetOption = allOptions.find(el => {
-        const span = el.querySelector('span[style]')
+        const span = el.querySelector('span[style]') as HTMLElement | null
         if (!span) return false
-        const style = span.getAttribute('style') || ''
-        return style.includes(`"${fontName}"`)
+        const primaryFamily = span.style.fontFamily
+          .split(',')[0]
+          ?.trim()
+          .replace(/^["']|["']$/g, '')
+        return primaryFamily === fontName
       })
 
       expect(targetOption).toBeDefined()
@@ -127,10 +130,13 @@ describe('Preservation Property: FontOptionItem click triggers onSelect with exa
       // Re-query since the component re-renders
       const updatedOptions = screen.getAllByRole('option')
       const selectedOption = updatedOptions.find(el => {
-        const span = el.querySelector('span[style]')
+        const span = el.querySelector('span[style]') as HTMLElement | null
         if (!span) return false
-        const style = span.getAttribute('style') || ''
-        return style.includes(`"${fontName}"`) && el.getAttribute('aria-selected') === 'true'
+        const primaryFamily = span.style.fontFamily
+          .split(',')[0]
+          ?.trim()
+          .replace(/^["']|["']$/g, '')
+        return primaryFamily === fontName && el.getAttribute('aria-selected') === 'true'
       })
 
       expect(selectedOption).toBeDefined()
@@ -157,10 +163,13 @@ describe('Preservation Property: FontOptionItem click triggers onSelect with exa
       // Find the option item for this font
       const allOptions = screen.getAllByRole('option')
       const targetOption = allOptions.find(el => {
-        const span = el.querySelector('span[style]')
+        const span = el.querySelector('span[style]') as HTMLElement | null
         if (!span) return false
-        const style = span.getAttribute('style') || ''
-        return style.includes(`"${fontName}"`)
+        const primaryFamily = span.style.fontFamily
+          .split(',')[0]
+          ?.trim()
+          .replace(/^["']|["']$/g, '')
+        return primaryFamily === fontName
       })
 
       expect(targetOption).toBeDefined()
@@ -171,10 +180,13 @@ describe('Preservation Property: FontOptionItem click triggers onSelect with exa
       // Verify the option is now selected
       const updatedOptions = screen.getAllByRole('option')
       const selectedOption = updatedOptions.find(el => {
-        const span = el.querySelector('span[style]')
+        const span = el.querySelector('span[style]') as HTMLElement | null
         if (!span) return false
-        const style = span.getAttribute('style') || ''
-        return style.includes(`"${fontName}"`) && el.getAttribute('aria-selected') === 'true'
+        const primaryFamily = span.style.fontFamily
+          .split(',')[0]
+          ?.trim()
+          .replace(/^["']|["']$/g, '')
+        return primaryFamily === fontName && el.getAttribute('aria-selected') === 'true'
       })
 
       expect(selectedOption).toBeDefined()
@@ -208,11 +220,13 @@ describe('Preservation Property: FontOptionItem applies correct inline fontFamil
     for (const fontName of builtinEnglishFonts) {
       const allOptions = screen.getAllByRole('option')
       const targetOption = allOptions.find(el => {
-        const span = el.querySelector('span[style]')
+        const span = el.querySelector('span[style]') as HTMLElement | null
         if (!span) return false
-        const style = span.getAttribute('style') || ''
+        const families = span.style.fontFamily
+          .split(',')
+          .map(f => f.trim().replace(/^["']|["']$/g, ''))
         // The component applies: style={{ fontFamily: `"${fontName}", sans-serif` }}
-        return style.includes(`"${fontName}"`) && style.includes('sans-serif')
+        return families[0] === fontName && families.includes('sans-serif')
       })
 
       expect(
@@ -233,10 +247,12 @@ describe('Preservation Property: FontOptionItem applies correct inline fontFamil
     for (const fontName of builtinJapaneseFonts) {
       const allOptions = screen.getAllByRole('option')
       const targetOption = allOptions.find(el => {
-        const span = el.querySelector('span[style]')
+        const span = el.querySelector('span[style]') as HTMLElement | null
         if (!span) return false
-        const style = span.getAttribute('style') || ''
-        return style.includes(`"${fontName}"`) && style.includes('sans-serif')
+        const families = span.style.fontFamily
+          .split(',')
+          .map(f => f.trim().replace(/^["']|["']$/g, ''))
+        return families[0] === fontName && families.includes('sans-serif')
       })
 
       expect(
@@ -333,10 +349,13 @@ describe('Preservation Property: PresetSection updates both English and Japanese
 
       // 2. The English font option item is selected
       const selectedEnFont = updatedOptions.find(el => {
-        const span = el.querySelector('span[style]')
+        const span = el.querySelector('span[style]') as HTMLElement | null
         if (!span) return false
-        const style = span.getAttribute('style') || ''
-        return style.includes(`"${fontEn}"`) && el.getAttribute('aria-selected') === 'true'
+        const primaryFamily = span.style.fontFamily
+          .split(',')[0]
+          ?.trim()
+          .replace(/^["']|["']$/g, '')
+        return primaryFamily === fontEn && el.getAttribute('aria-selected') === 'true'
       })
       expect(
         selectedEnFont,
