@@ -8,7 +8,7 @@
     "email": "yuma@y-shin.net"
   },
   "license": "MIT",
-  "packageManager": "pnpm@12.26.0",
+  "packageManager": "pnpm@12.27.0",
   "scripts": {
     "icons": "node scripts/generate-icons.mjs",
     "dev": "tauri dev",
@@ -50,7 +50,7 @@
     "gray-matter": "^4.0.3",
     "highlight.js": "^11.12.0",
     "html2pdf.js": "^0.14.0",
-    "i18next": "^27.2.10",
+    "i18next": "^27.2.11",
     "mermaid": "^12.4.1",
     "path-browserify": "^1.0.1",
     "react": "^19.3.1",
