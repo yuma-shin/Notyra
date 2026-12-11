@@ -34,7 +34,8 @@ export const settingArb: fc.Arbitrary<SettingDeclaration> = fc.oneof(
       key: 'n',
       title: '数値',
       type: 'number' as const,
-      default: value,
+      // JSON.stringify(-0) produces "0", so normalize -0 for JSON round-trip compatibility
+      default: value === 0 ? 0 : value,
     })),
   fc
     .boolean()

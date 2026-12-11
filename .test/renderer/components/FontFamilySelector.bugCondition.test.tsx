@@ -154,10 +154,13 @@ describe('Bug Condition Exploration: Font Option Preview Shows Fixed Sample Text
     // Find the option item that has Inter in its inline style fontFamily
     const allOptions = screen.getAllByRole('option')
     const interOption = allOptions.find(el => {
-      const span = el.querySelector('span[style]')
+      const span = el.querySelector('span[style]') as HTMLElement | null
       if (!span) return false
-      const style = span.getAttribute('style') || ''
-      return style.includes('"Inter"')
+      const primaryFamily = span.style.fontFamily
+        .split(',')[0]
+        ?.trim()
+        .replace(/^["']|["']$/g, '')
+      return primaryFamily === 'Inter'
     })
 
     expect(interOption).toBeDefined()

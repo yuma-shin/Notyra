@@ -103,10 +103,13 @@ describe('FontSection', () => {
       const targetFont = builtinEnglishFonts.find(f => f !== 'Geist')!
       const allOptions = screen.getAllByRole('option')
       const targetOption = allOptions.find(el => {
-        const span = el.querySelector('span[style]')
+        const span = el.querySelector('span[style]') as HTMLElement | null
         if (!span) return false
-        const style = span.getAttribute('style') || ''
-        return style.includes(`"${targetFont}"`)
+        const primaryFamily = span.style.fontFamily
+          .split(',')[0]
+          ?.trim()
+          .replace(/^["']|["']$/g, '')
+        return primaryFamily === targetFont
       })
 
       expect(targetOption).toBeDefined()
@@ -134,10 +137,13 @@ describe('FontSection', () => {
       const targetFont = builtinJapaneseFonts.find(f => f !== 'Kosugi Maru')!
       const allOptions = screen.getAllByRole('option')
       const targetOption = allOptions.find(el => {
-        const span = el.querySelector('span[style]')
+        const span = el.querySelector('span[style]') as HTMLElement | null
         if (!span) return false
-        const style = span.getAttribute('style') || ''
-        return style.includes(`"${targetFont}"`)
+        const primaryFamily = span.style.fontFamily
+          .split(',')[0]
+          ?.trim()
+          .replace(/^["']|["']$/g, '')
+        return primaryFamily === targetFont
       })
 
       expect(targetOption).toBeDefined()
@@ -165,10 +171,13 @@ describe('FontSection', () => {
 
       const allOptions = screen.getAllByRole('option')
       const geistOption = allOptions.find(el => {
-        const span = el.querySelector('span[style]')
+        const span = el.querySelector('span[style]') as HTMLElement | null
         if (!span) return false
-        const style = span.getAttribute('style') || ''
-        return style.includes(`"${DEFAULT_FONT_EN}"`) && el.getAttribute('aria-selected') === 'true'
+        const primaryFamily = span.style.fontFamily
+          .split(',')[0]
+          ?.trim()
+          .replace(/^["']|["']$/g, '')
+        return primaryFamily === DEFAULT_FONT_EN && el.getAttribute('aria-selected') === 'true'
       })
 
       expect(geistOption).toBeDefined()
@@ -188,10 +197,13 @@ describe('FontSection', () => {
 
       const allOptions = screen.getAllByRole('option')
       const kosugiOption = allOptions.find(el => {
-        const span = el.querySelector('span[style]')
+        const span = el.querySelector('span[style]') as HTMLElement | null
         if (!span) return false
-        const style = span.getAttribute('style') || ''
-        return style.includes(`"${DEFAULT_FONT_JA}"`) && el.getAttribute('aria-selected') === 'true'
+        const primaryFamily = span.style.fontFamily
+          .split(',')[0]
+          ?.trim()
+          .replace(/^["']|["']$/g, '')
+        return primaryFamily === DEFAULT_FONT_JA && el.getAttribute('aria-selected') === 'true'
       })
 
       expect(kosugiOption).toBeDefined()
@@ -251,9 +263,13 @@ describe('FontSection', () => {
       for (const fontName of builtinEnglishFonts) {
         const allOptions = screen.getAllByRole('option')
         const option = allOptions.find(el => {
-          const span = el.querySelector('span[style]')
+          const span = el.querySelector('span[style]') as HTMLElement | null
           if (!span) return false
-          return (span.getAttribute('style') || '').includes(`"${fontName}"`)
+          const primaryFamily = span.style.fontFamily
+            .split(',')[0]
+            ?.trim()
+            .replace(/^["']|["']$/g, '')
+          return primaryFamily === fontName
         })
         expect(option).toBeDefined()
       }
@@ -262,9 +278,13 @@ describe('FontSection', () => {
       for (const fontName of builtinJapaneseFonts) {
         const allOptions = screen.getAllByRole('option')
         const option = allOptions.find(el => {
-          const span = el.querySelector('span[style]')
+          const span = el.querySelector('span[style]') as HTMLElement | null
           if (!span) return false
-          return (span.getAttribute('style') || '').includes(`"${fontName}"`)
+          const primaryFamily = span.style.fontFamily
+            .split(',')[0]
+            ?.trim()
+            .replace(/^["']|["']$/g, '')
+          return primaryFamily === fontName
         })
         expect(option).toBeDefined()
       }
