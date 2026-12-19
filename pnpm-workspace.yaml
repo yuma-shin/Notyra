@@ -4,6 +4,6 @@ allowBuilds:
 
 overrides:
   # Editor extensions must share the view's private facets.
-  '@codemirror/view': 6.44.2
+  '@codemirror/view': 6.44.3
   # Nested language parsers must share Lezer's TreeBuffer and NodeProp classes.
   '@lezer/common': ^1.5.7
